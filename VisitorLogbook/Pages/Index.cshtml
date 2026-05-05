@@ -1,0 +1,60 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Visitor Logbook</h1>
+    <p>Please sign in below.</p>
+</div>
+
+<hr />
+
+<!-- THE FORM (Where users type their info) -->
+<div class="row">
+    <div class="col-md-4 offset-md-4">
+        <!-- method="post" tells the form to trigger the "OnPost" method in our C# Brain -->
+        <form method="post">
+            
+            <div class="mb-3">
+                <label>Your Name:</label>
+                <!-- asp-for is the magic that links this text box directly to our C# model! -->
+                <input asp-for="NewVisitor.Name" class="form-control" />
+                <!-- This shows a red error message if they leave it blank -->
+                <span asp-validation-for="NewVisitor.Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label>Reason for Visit:</label>
+                <input asp-for="NewVisitor.ReasonForVisit" class="form-control" />
+                <span asp-validation-for="NewVisitor.ReasonForVisit" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Sign In</button>
+        </form>
+    </div>
+</div>
+
+<br /><br />
+
+<!-- THE TABLE (Where we show everyone who has visited) -->
+<h3>Previous Visitors</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Reason</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- We use a 'foreach' loop to go through our C# list and create a new row for each person -->
+        @foreach (var visitor in IndexModel.VisitorList)
+        {
+            <tr>
+                <td>@visitor.Name</td>
+                <td>@visitor.ReasonForVisit</td>
+            </tr>
+        }
+    </tbody>
+</table>
